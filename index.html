@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anandhappriya S | Robotics Software Engineer</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #0b0d17;
+            --card-bg: #15192b;
+            --primary: #00f3ff; /* Cyan for Robotics feel */
+            --secondary: #7000ff; /* Purple for AI feel */
+            --accent: #ff0055; /* Red accent for "High Performance/Tesla" vibe */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- BACKGROUND ANIMATION CANVAS --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 13, 23, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            font-family: var(--font-mono);
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            align-items: flex-start;
+            text-align: left;
+            position: relative;
+        }
+
+        .hero-pre { color: var(--primary); font-family: var(--font-mono); font-size: 1.2rem; margin-bottom: 10px; }
+        .hero-name { font-size: 4rem; font-weight: 800; background: linear-gradient(45deg, #fff, #a0a0a0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-role { font-size: 2rem; color: var(--text-muted); margin-bottom: 30px; height: 40px; } /* Height for type effect */
+        
+        .btn {
+            padding: 12px 30px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-weight: bold;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 243, 255, 0.15);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover::before { opacity: 1; }
+
+        .skill-icon { font-size: 2.2rem; margin-bottom: 15px; color: var(--text-main); }
+        .skill-name { font-size: 1.1rem; font-weight: 600; color: var(--primary); margin-bottom: 5px; }
+        .skill-desc { font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            transition: 0.4s;
+            border-top: 2px solid transparent;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-top: 2px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .folder-icon { color: var(--primary); font-size: 2rem; }
+        .github-link { color: var(--text-muted); font-size: 1.5rem; }
+        .github-link:hover { color: var(--primary); }
+
+        .project-title { font-size: 1.5rem; font-weight: bold; margin-bottom: 10px; color: #fff; }
+        .project-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+        
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--secondary);
+            flex-wrap: wrap;
+        }
+
+        /* --- TIMELINE (Education & Certs) --- */
+        .timeline-container {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid var(--card-bg);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .time-date { color: var(--primary); font-family: var(--font-mono); font-size: 0.9rem; margin-bottom: 5px; display: block; }
+        .time-title { font-size: 1.2rem; font-weight: bold; color: #fff; }
+        .time-place { color: var(--text-muted); font-style: italic; margin-bottom: 10px; }
+
+        /* --- CONTACT --- */
+        .contact-box {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .social-icon {
+            font-size: 2rem;
+            color: var(--text-main);
+        }
+        
+        .social-icon:hover { color: var(--primary); transform: scale(1.1); }
+
+        /* --- ANIMATION CLASSES --- */
+        .hidden { opacity: 0; transform: translateY(50px); transition: all 1s ease-out; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-name { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">AS.</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-content">
+            <p class="hero-pre">Hello, I am</p>
+            <h1 class="hero-name">Anandhappriya S</h1>
+            <h2 class="hero-role" id="typewriter"></h2>
+            <p style="max-width: 600px; color: var(--text-muted); margin-bottom: 30px;">
+                Specializing in High-Performance C++, Robotics Control Systems, and Autonomous Drones. Passionate about building the next generation of embodied AI and humanoid robotics.
+            </p>
+            <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+    </section>
+
+    <section id="about" class="hidden">
+        <h2 class="section-title">Technical Arsenal</h2>
+        <p style="color: var(--text-muted); margin-bottom: 40px;">
+            Engineered for precision, speed, and intelligence.
+        </p>
+        <div class="skills-grid">
+            
+            <div class="skill-card">
+                <i class="fas fa-brain skill-icon" style="color: #ff00ff;"></i>
+                <div class="skill-name">Generative AI</div>
+                <div class="skill-desc">LLMs & Transformer Models</div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-code skill-icon" style="color: #00f3ff;"></i>
+                <div class="skill-name">Modern C++</div>
+                <div class="skill-desc">STL, Multithreading, C++17</div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-plane-departure skill-icon" style="color: #ffcc00;"></i>
+                <div class="skill-name">UAV & Drones</div>
+                <div class="skill-desc">Flight Control & Dynamics</div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-eye skill-icon" style="color: #00ff88;"></i>
+                <div class="skill-name">Computer Vision</div>
+                <div class="skill-desc">OpenCV, Object Detection</div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-robot skill-icon" style="color: #fff;"></i>
+                <div class="skill-name">ROS / ROS 2</div>
+                <div class="skill-desc">Robot Operating System</div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-wave-square skill-icon" style="color: #ff0055;"></i>
+                <div class="skill-name">Sensor Fusion</div>
+                <div class="skill-desc">IMU, Lidar & Camera Integration</div>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-linux skill-icon" style="color: #f7b500;"></i>
+                <div class="skill-name">Linux / RTOS</div>
+                <div class="skill-desc">Real-time Embedded Systems</div>
+            </div>
+
+             <div class="skill-card">
+                <i class="fas fa-gamepad skill-icon" style="color: #8800ff;"></i>
+                <div class="skill-name">Control Systems</div>
+                <div class="skill-desc">PID, Motion Planning</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="hidden">
+        <h2 class="section-title">Engineering Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-plane folder-icon"></i>
+                </div>
+                <h3 class="project-title">Autonomous Drone System</h3>
+                <p class="project-desc">
+                    Built a custom drone from scratch, integrating flight controllers, sensors, and communication modules. Programmed autonomous navigation algorithms and performed flight calibration.
+                </p>
+                <div class="tech-stack">
+                    <span>Flight Dynamics</span>
+                    <span>Sensors</span>
+                    <span>C/C++</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-robot folder-icon"></i>
+                </div>
+                <h3 class="project-title">Gesture Controlled Robotic Arm</h3>
+                <p class="project-desc">
+                    Real-time human-machine interaction system using hand gestures to control a robotic arm. Demonstrates inverse kinematics and low-latency hardware control.
+                </p>
+                <div class="tech-stack">
+                    <span>Embedded C</span>
+                    <span>Kinematics</span>
+                    <span>Wireless</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-envelope folder-icon"></i>
+                </div>
+                <h3 class="project-title">Smart Email Drafter (GenAI)</h3>
+                <p class="project-desc">
+                    A local privacy-first AI agent that reads emails and generates context-aware replies using a local LLM via Ollama.
+                </p>
+                <div class="tech-stack">
+                    <span>Python</span>
+                    <span>LLM</span>
+                    <span>Generative AI</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-image folder-icon"></i>
+                    <a href="https://github.com/Crystal-Flower/IMAGE_COLORIZER" target="_blank" class="github-link"><i class="fab fa-github"></i></a>
+                </div>
+                <h3 class="project-title">Image Colorizer</h3>
+                <p class="project-desc">
+                    Deep learning pipeline to automatically colorize grayscale images using OpenCV and trained neural networks.
+                </p>
+                <div class="tech-stack">
+                    <span>Python</span>
+                    <span>Deep Learning</span>
+                    <span>OpenCV</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="education" class="hidden">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px;">
+            
+            <div>
+                <h3 style="color: #fff; margin-bottom: 20px;">Education</h3>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <span class="time-date">Jan 2024 - Present</span>
+                        <h4 class="time-title">B.Tech Robotics & AI</h4>
+                        <p class="time-place">Amrita Vishwa Vidyapeetham, Chennai</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">
+                            Focus: Kinematics, Dynamics, Control Systems, AI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="color: #fff; margin-bottom: 20px;">Key Workshops</h3>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <span class="time-date">Jun 2025</span>
+                        <h4 class="time-title">Hands-on Drones Workshop</h4>
+                        <p class="time-place">IEEE</p>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">
+                            Deepened understanding of drone dynamics, assembly, and autonomous navigation algorithms.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-date">Jul 2025</span>
+                        <h4 class="time-title">Ansys Introduction to CFD</h4>
+                        <p class="time-place">Ansys & ARK Solutions</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" style="min-height: 50vh;">
+        <div class="contact-box hidden">
+            <h2 class="section-title">Initiate Handshake</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">
+                Ready to contribute to the future of automation.
+            </p>
+            <a href="mailto:anandhappriya@gmail.com" class="btn">Execute Protocol: Email</a>
+            
+            <div class="social-links">
+                <a href="https://linkedin.com/in/anandhappriya-s-b46697343" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:anandhappriya@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/Crystal-Flower" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+            </div>
+            
+            <p style="margin-top: 50px; font-size: 0.8rem; color: #555;">
+                &copy; 2025 Anandhappriya S.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // --- 1. TYPEWRITER EFFECT ---
+        const textElement = document.getElementById('typewriter');
+        // Updated phrases to match Tesla/Robotics profile
+        const phrases = ["Robotics Software Engineer", "C++ Generalist", "Drone Developer", "Generative AI Enthusiast"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+
+        // --- 2. SCROLL REVEAL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+
+        // --- 3. PARTICLE BACKGROUND ---
+        const canvas = document.getElementById("bg-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 2) - 1; 
+                let directionY = (Math.random() * 2) - 1;
+                // Randomized colors between cyan and purple
+                let color = Math.random() > 0.5 ? '#00f3ff' : '#7000ff';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + 
+                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = 'rgba(0, 243, 255,' + opacityValue + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
